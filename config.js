@@ -6,4 +6,4 @@ const LIENS = {
   'Chaîne Telegram':  'https://t.me/PhenixGuy'
 };
 // Numero de l'IA (chiffres avec indicatif, sans +)
-const NUMERO_IA = '';
+const NUMERO_IA = '+242 05 502 6303';
