@@ -1,0 +1,88 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>King Genius 🍀</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.65 Sora,system-ui,sans-serif;background:#07150f;color:#e9f5ee;height:100dvh;display:flex}
+aside{width:260px;background:#0b1f16;padding:24px 18px;display:flex;flex-direction:column;gap:12px}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700}
+button,.btn{font:inherit;color:inherit;background:#12301f;border:1px solid #23503a;border-radius:14px;padding:11px 16px;cursor:pointer;text-decoration:none;text-align:left}
+button:hover,.btn:hover{border-color:#6ee7a0}
+#log{flex:1;overflow:auto;padding:32px max(20px,calc(50% - 390px))}
+#hero{text-align:center;margin-top:8vh}#hero svg{width:96px;height:96px}
+h1{font-size:clamp(28px,6vw,46px);background:linear-gradient(90deg,#6ee7a0,#f5d76e,#7dd3fc);-webkit-background-clip:text;color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
+.msg{margin:0 0 22px;white-space:pre-wrap;overflow-wrap:anywhere}
+.user{margin-left:auto;background:#15402a;padding:12px 18px;border-radius:20px 20px 4px 20px;width:fit-content;max-width:85%}
+pre{background:#020a06;border-radius:12px;padding:14px;overflow:auto;margin:8px 0;white-space:pre}
+.msg img{max-width:100%;border-radius:16px}
+footer{padding:12px max(14px,calc(50% - 390px));text-align:center;font-size:12px;color:#8fb8a0}
+#bar{display:flex;gap:8px;background:#0e2619;border:1px solid #2b6045;border-radius:26px;padding:8px;margin-bottom:8px}
+textarea{flex:1;min-width:0;background:none;border:0;outline:0;color:inherit;font:inherit;resize:none;padding:9px}
+#send{background:#6ee7a0;color:#07150f;font-weight:700}
+dialog{margin:auto;background:#0e2619;color:inherit;border:1px solid #2b6045;border-radius:22px;padding:24px;width:min(380px,92vw)}
+dialog>*{display:block;width:100%;margin-bottom:10px}
+input{font:inherit;padding:11px;border-radius:12px;border:1px solid #2b6045;background:#07150f;color:inherit}
+@media(max-width:720px){body{flex-direction:column}aside{width:auto;flex-direction:row;flex-wrap:wrap;padding:12px;gap:8px}.brand{width:100%}aside button{padding:6px 11px;font-size:13px}}
+</style></head><body>
+<aside>
+ <div class="brand">🍀 King Genius</div>
+ <button onclick="location.reload()">Nouveau chat</button>
+ <button onclick="dev.showModal()">Rejoindre le dev</button>
+</aside>
+<main>
+ <div id="log"><div id="hero">
+  <svg viewBox="0 0 100 100" aria-label="Logo King Genius"><g fill="#35c976"><path id="f" d="M50 48C20 42 22 12 40 14c7 1 10 8 10 8s3-7 10-8c18-2 20 28-10 34z"/><use href="#f" transform="rotate(90 50 50)"/><use href="#f" transform="rotate(180 50 50)"/><use href="#f" transform="rotate(270 50 50)"/></g><circle cx="50" cy="50" r="17" fill="#07150f"/><text x="50" y="58" text-anchor="middle" font-size="23" font-weight="700" fill="#f5d76e">K</text></svg>
+  <h1>Salut, je suis King Genius</h1><p>Qu’est-ce qu’on crée aujourd’hui ?</p>
+  <div class="chips">
+   <button>Crée-moi un bot Telegram en zip</button><button>/image un trèfle doré futuriste</button>
+   <button>Écris un script TikTok viral</button><button>Fais un site vitrine stylé</button>
+  </div></div></div>
+ <footer>
+  <div id="bar"><button id="clip" title="Joindre un fichier ou un zip">📎</button><textarea id="q" rows="1" placeholder="Écris ton message, ou /image …"></textarea><button id="send">Envoyer</button></div>
+  <input type="file" id="file" hidden>by Mr_king_kayseur
+ </footer>
+</main>
+<dialog id="dev"><h3>Rejoins le dev 🍀</h3><div id="links" style="display:grid;gap:10px"></div><button onclick="dev.close()">Fermer</button></dialog>
+<script src="config.js"></script>
+<script>
+const $=s=>document.querySelector(s), history=[]; let attach='';
+for(const [n,u] of Object.entries(LIENS)){const a=document.createElement('a');a.className='btn';a.textContent=n;a.href=u;a.target='_blank';a.rel='noopener';$('#links').append(a)}
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+function save(blob,name){const a=el('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
+function add(text,cls){$('#hero')?.remove();const d=el('div','', 'msg '+cls);$('#log').append(d);render(d,text);$('#log').scrollTop=1e9;return d}
+function render(d,text){
+  d.textContent=''; const files=[]; const parts=text.split(/```([^\n]*)\n([\s\S]*?)```/g);
+  for(let i=0;i<parts.length;i+=3){
+    d.append(parts[i]);
+    if(parts[i+2]===undefined) continue;
+    const name=parts[i+1].startsWith('file:')?parts[i+1].slice(5).trim():'', code=parts[i+2];
+    d.append(el('pre',code));
+    if(name){files.push([name,code]);const b=el('button','Télécharger '+name);b.onclick=()=>save(new Blob([code]),name.split('/').pop());d.append(b)}
+  }
+  if(files.length){const b=el('button','📦 Télécharger tout en ZIP');b.onclick=async()=>{const z=new JSZip();files.forEach(f=>z.file(...f));save(await z.generateAsync({type:'blob'}),'king-genius.zip')};d.append(b)}
+}
+async function post(url,body){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw Error(j.error);return j}
+async function send(){
+  const text=$('#q').value.trim(); if(!text||$('#send').disabled)return; $('#q').value='';
+  add(text,'user');
+  if(text.startsWith('/image ')){const d=add('Création de l’image…','ai'),i=new Image();i.src='/api/image?q='+encodeURIComponent(text.slice(7));i.onload=()=>{d.textContent='';d.append(i)};i.onerror=()=>d.textContent='Image impossible : vérifie IMAGE_KEY dans .env';return}
+  history.push({role:'user',content:text+attach}); attach=''; $('#clip').textContent='📎';
+  const d=add('King Genius réfléchit…','ai'); $('#send').disabled=true;
+  try{const {reply}=await post('/api/chat',{messages:history,code:sessionStorage.code,image:window.pic});window.pic=null;history.push({role:'assistant',content:reply});render(d,reply);onReply(text,reply)}
+  catch(e){history.pop();d.textContent=e.message}
+  $('#send').disabled=false;
+}
+$('#send').onclick=send;
+$('#q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{$('#q').value=b.textContent;send()});
+$('#clip').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{
+  const f=e.target.files[0]; if(!f)return; let t='';
+  if(f.name.endsWith('.zip')){const z=await JSZip.loadAsync(f);for(const x of Object.values(z.files))if(!x.dir&&/\.(js|json|py|html|css|txt|md|ts|php)$/i.test(x.name)&&!x.name.includes('node_modules')&&t.length<60000)t+='\n--- '+x.name+' ---\n'+await x.async('string')}
+  else t=await f.text();
+  attach='\n\nFichier joint '+f.name+' :\n'+t.slice(0,60000); $('#clip').textContent='✅'; e.target.value='';
+};
+</script><script src="plus.js"></script><script src="holo.js"></script><script src="ui.js"></script></body></html>
