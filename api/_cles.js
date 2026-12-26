@@ -1,6 +1,6 @@
 // Mets tes cles entre les guillemets. Ce fichier n'est pas visible sur le site.
 const C = {
-  AI_API_KEY: '',
+  AI_API_KEY: 'AQ.Ab8RN6KZfu4922yMG9rskIYfaNKYuhCahK2RIjHp4C1Tzm-NAg',
   AI_BASE_URL: 'https://generativelanguage.googleapis.com/v1beta/openai',
   AI_MODEL: 'gemini-3.8-flash',
   IMAGE_KEY: '',
