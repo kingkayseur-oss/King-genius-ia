@@ -186,7 +186,7 @@ new MutationObserver(()=>{
     if(!d.textContent.startsWith('King Genius réfléchit')||d.querySelector('.danse'))continue;
     const fichier=history.at(-1)?.content.includes('Fichier joint');
     const etapes=[fichier?'Lecture du fichier…':'Lecture de ton message…','Réflexion…','Rédaction de la réponse…','Encore un instant…'];
-    const box=el('div','', 'danse'),t=el('small',etapes[0]);box.append(el('i','🕺'),el('i','💃'));d.append(box,t);
+    const box=el('div','', 'danse'),t=el('small',etapes[0]);box.append(el('i','</>'),el('i','¤'));d.append(box,t);
     let n=0;const minuteur=setInterval(()=>{if(!t.isConnected)return clearInterval(minuteur);t.textContent=etapes[n=Math.min(n+1,etapes.length-1)]},1800);
   }
 }).observe($('#log'),{childList:true});
